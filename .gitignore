@@ -1,3 +1,6 @@
-.venv/
 streams/
 __pycache__/
+.venv/
+.env
+*serviceAccount*.json
+*firebase-adminsdk*.json
