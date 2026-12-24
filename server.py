@@ -8,8 +8,12 @@ OUT = os.environ.get("DATA_DIR") or os.path.join(os.path.dirname(os.path.abspath
 os.makedirs(OUT, exist_ok=True)
 
 # Comma separated site origins, e.g. https://rkplayer.netlify.app
+# ORIGINS = [o.strip().rstrip("/") for o in os.environ.get(
+#     "ALLOWED_ORIGINS", "http://localhost:5500,http://127.0.0.1:5500").split(",") if o.strip()]
+# CORS(app, origins=ORIGINS)
+
 ORIGINS = [o.strip().rstrip("/") for o in os.environ.get(
-    "ALLOWED_ORIGINS", "http://localhost:5500,http://127.0.0.1:5500").split(",") if o.strip()]
+    "ALLOWED_ORIGINS", "*").split(",") if o.strip()]
 CORS(app, origins=ORIGINS)
 
 app.config["MAX_CONTENT_LENGTH"] = int(os.environ.get("MAX_UPLOAD_MB", "200")) * 1024 * 1024
